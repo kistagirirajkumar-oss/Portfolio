@@ -96,8 +96,8 @@ function Contact() {
 }
 
 function App() {
-  const [dark, setDark] = useState(() => { try { return localStorage.getItem('theme') !== 'light'; } catch { return true; } });
-  useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch { /* Storage may be disabled. */ } }, [dark]);
+  const [dark, setDark] = useState(() => { try { return localStorage.getItem('portfolio-theme-v2') === 'dark'; } catch { return false; } });
+  useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; try { localStorage.setItem('portfolio-theme-v2', dark ? 'dark' : 'light'); } catch { /* Storage may be disabled. */ } }, [dark]);
   useEffect(() => {
     if (!('IntersectionObserver' in window)) { document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible')); return undefined; }
     const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), { threshold: .12 });
