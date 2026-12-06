@@ -15,6 +15,13 @@ function TagList({ items }) {
   return <div className="tag-row">{items.map(item => <span key={item}>{item}</span>)}</div>;
 }
 
+function AccentWord({ text }) {
+  const splitAt = text.indexOf(' ');
+  return splitAt < 0
+    ? <span className="word-accent">{text}</span>
+    : <><span className="word-accent">{text.slice(0, splitAt)}</span>{text.slice(splitAt)}</>;
+}
+
 function Header({ dark, setDark }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const closeMenu = () => setMenuOpen(false);
@@ -52,11 +59,11 @@ function About() {
 }
 
 function Skills() {
-  return <section id="skills" className="section section-wrap skills-section"><SectionHeading number="02" label="TECHNICAL SKILLS" note="A practical toolkit for building full stack applications.">Tools I use<br/><span>to build.</span></SectionHeading><div className="skill-groups">{skillGroups.map((group, i) => <article className="skill-group reveal" key={group.name}><div className="skill-group-heading"><div className="skill-icon">{i === 0 ? <Terminal size={18}/> : i === 1 ? <Code2 size={18}/> : i === 2 ? <ArrowUpRight size={18}/> : <BriefcaseBusiness size={18}/>}</div><h3>{group.name}</h3></div><div className="skill-pills">{group.skills.map(skill => <span key={skill}>{skill}</span>)}</div></article>)}</div></section>;
+  return <section id="skills" className="section section-wrap skills-section"><SectionHeading number="02" label="TECHNICAL SKILLS" note="A practical toolkit for building full stack applications.">Tools I use<br/><span>to build.</span></SectionHeading><div className="skill-groups">{skillGroups.map((group, i) => <article className="skill-group reveal" key={group.name}><div className="skill-group-heading"><div className="skill-icon">{i === 0 ? <Terminal size={18}/> : i === 1 ? <Code2 size={18}/> : i === 2 ? <ArrowUpRight size={18}/> : <BriefcaseBusiness size={18}/>}</div><h3><AccentWord text={group.name}/></h3></div><div className="skill-pills">{group.skills.map(skill => <span key={skill}>{skill}</span>)}</div></article>)}</div></section>;
 }
 
 function ExperienceItem({ icon: Icon, duration, type, title, company, description, tags }) {
-  return <article className="timeline-item reveal"><div className="timeline-marker"><Icon size={17}/></div><div className="timeline-date">{duration}<span>{type}</span></div><div className="timeline-body"><div className="timeline-title"><div><h3>{title}</h3><span className="company">{company}</span></div><ArrowUpRight size={18}/></div><p>{description}</p><TagList items={tags}/></div></article>;
+  return <article className="timeline-item reveal"><div className="timeline-marker"><Icon size={17}/></div><div className="timeline-date">{duration}<span>{type}</span></div><div className="timeline-body"><div className="timeline-title"><div><h3><AccentWord text={title}/></h3><span className="company">{company}</span></div><ArrowUpRight size={18}/></div><p>{description}</p><TagList items={tags}/></div></article>;
 }
 
 function Experience() {
@@ -68,7 +75,7 @@ function ProjectVisual({ type }) {
 }
 
 function ProjectCard({ project, index }) {
-  return <article className="project-card reveal"><ProjectVisual type={project.visual}/><div className="project-card-body"><span className="project-type">0{index + 1} · {project.type}</span><h3>{project.name}</h3><p>{project.description}</p><TagList items={project.stack}/><div className="project-actions">{project.link && <a className="button button-primary" href={project.link} target="_blank" rel="noreferrer">Live project <ArrowUpRight size={14}/></a>}{project.github && <a className="button button-quiet" href={project.github} target="_blank" rel="noreferrer"><Github size={14}/> GitHub</a>}</div></div></article>;
+  return <article className="project-card reveal"><ProjectVisual type={project.visual}/><div className="project-card-body"><span className="project-type">0{index + 1} · {project.type}</span><h3><AccentWord text={project.name}/></h3><p>{project.description}</p><TagList items={project.stack}/><div className="project-actions">{project.link && <a className="button button-primary" href={project.link} target="_blank" rel="noreferrer">Live project <ArrowUpRight size={14}/></a>}{project.github && <a className="button button-quiet" href={project.github} target="_blank" rel="noreferrer"><Github size={14}/> GitHub</a>}</div></div></article>;
 }
 
 function Projects() {

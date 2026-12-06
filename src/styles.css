@@ -120,3 +120,5 @@ html[data-theme="light"]{color-scheme:light;background:#f7f9fc}
 [data-theme="light"] .hero h1,[data-theme="light"] .hero-role,[data-theme="light"] .section-heading h2 span,[data-theme="light"] .contact-copy h2 span{background:linear-gradient(100deg,#286bd0 0%,#1599b2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 [data-theme="light"] .text-link,[data-theme="light"] .contact-email,[data-theme="light"] .socials a:hover{color:#286bd0}
 [data-theme="light"] .skill-pills span:nth-child(odd){color:#28639f}[data-theme="light"] .skill-pills span:nth-child(even){color:#147d91}
+.word-accent{background:linear-gradient(100deg,#286bd0,#1599b2);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme="dark"] .word-accent{background:linear-gradient(100deg,#82a9ff,#64d9ee);-webkit-background-clip:text;background-clip:text;color:transparent}
