@@ -7,7 +7,7 @@
   email: 'kistagirirajkumar@gmail.com',
   linkedin: 'https://www.linkedin.com/in/rajkumar-kistagiri-8ba48426b',
   github: 'https://github.com/kistagirirajkumar-oss',
-  resume: '/resume.pdf',
+  resume: `${import.meta.env.BASE_URL}resume.pdf`,
 };
 
 export const skillGroups = [

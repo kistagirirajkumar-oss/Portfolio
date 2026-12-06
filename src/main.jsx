@@ -29,7 +29,7 @@ function PortraitArt() {
   return <div className="hero-art" aria-label="Portrait of Kistagiri Rajkumar">
     <div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="portrait-card">
       <div className="portrait-top"><span>DEVELOPER / 2025</span><span className="portrait-index">01 — 04</span></div>
-      <div className="portrait-visual"><img className="portrait-photo" src="/images/rajkumar.jpg" alt="Kistagiri Rajkumar"/><div className="portrait-caption"><span>FIG. 01</span><span>THE BUILDER</span></div></div>
+      <div className="portrait-visual"><img className="portrait-photo" src={`${import.meta.env.BASE_URL}images/rajkumar.jpg`} alt="Kistagiri Rajkumar"/><div className="portrait-caption"><span>FIG. 01</span><span>THE BUILDER</span></div></div>
       <div className="portrait-bottom"><span>CURIOUS BY NATURE</span><Code2 size={16}/></div>
     </div><div className="floating-chip chip-java"><span className="chip-icon">☕</span><span>JAVA<span>BACKEND</span></span></div><div className="floating-chip chip-react"><span className="react-symbol">✳</span><span>REACT<span>FRONTEND</span></span></div><div className="art-coordinate">14° 40′ N<br/>77° 36′ E</div><div className="art-cross">+</div>
   </div>;
